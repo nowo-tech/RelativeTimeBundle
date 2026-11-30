@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Demo: runs in UiKit's demo platform shell (`nowo-tech/ui-kit-bundle` ^2.60); the demo's own header is gone and the page uses the shell page header and section cards. The demo gains a minimal Playwright e2e (`make test-e2e`). Demo only, no bundle change.
 - Spec Kit: `specs/001-baseline/code-inventory.md` maps `Contract/RelativeTimeFormatterInterface` (14/14 artifacts) (REQ-SPECKIT-001/003)
 - Demo: `symfony/debug-bundle` in the Symfony 8 demo dev stack (REQ-DEMO-001)
+- Demo: Symfony 8.2.
 
 ## [1.3.0] - 2026-11-13
 
