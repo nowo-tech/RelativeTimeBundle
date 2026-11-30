@@ -8,6 +8,9 @@
     "nowo-tech/twig-inspector-bundle": {
         "version": "v1.0.22"
     },
+    "nowo-tech/ui-kit-bundle": {
+        "version": "v2.63.0"
+    },
     "phpunit/phpunit": {
         "version": "11.5",
         "recipe": {
@@ -33,6 +36,18 @@
         },
         "files": [
             "bin/console"
+        ]
+    },
+    "symfony/debug-bundle": {
+        "version": "8.2",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "8.2",
+            "ref": "bf7758dda9715a7b8599012cd8b23adc09dd6fa8"
+        },
+        "files": [
+            "config/packages/debug.yaml"
         ]
     },
     "symfony/flex": {
