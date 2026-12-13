@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+- [[1.3.1] - 2026-12-13](#131---2026-12-13)
 - [[1.3.0] - 2026-11-13](#130---2026-11-13)
 - [[1.2.0] - 2026-10-22](#120---2026-10-22)
 - [[1.1.1] - 2026-10-13](#111---2026-10-13)
@@ -25,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-13
+
 ### Changed
 
 - PHP 8.6 and Symfony 8.2 support in CI (both stable, no allowed failures): `composer.json` allows PHP below 8.7 (was below 8.6) and a forward-compatibility workflow runs the suite on PHP 8.6 and on Symfony 8.2.
@@ -32,6 +35,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Spec Kit: `specs/001-baseline/code-inventory.md` maps `Contract/RelativeTimeFormatterInterface` (14/14 artifacts) (REQ-SPECKIT-001/003)
 - Demo: `symfony/debug-bundle` in the Symfony 8 demo dev stack (REQ-DEMO-001)
 - Demo: Symfony 8.2.
+
+[1.3.1]: https://github.com/nowo-tech/RelativeTimeBundle/releases/tag/v1.3.1
 
 ## [1.3.0] - 2026-11-13
 
@@ -218,5 +223,5 @@ PSR-20 clock for the default reference time, CI PHPStan and coverage gates, rele
 - **Configuration** (`nowo_relative_time`): `just_now_threshold_seconds`, `max_unit`, `translation_domain`, `default_locale`, `default_timezone`.
 - Symfony Flex recipe, demos for Symfony 7.4 and 8.1 (FrankenPHP), Spec Kit baseline, and Nowo maintainer tooling (CI, `make release-check`, `validate-translations`).
 
-[Unreleased]: https://github.com/nowo-tech/RelativeTimeBundle/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/nowo-tech/RelativeTimeBundle/compare/v1.3.1...HEAD
 [1.0.0]: https://github.com/nowo-tech/RelativeTimeBundle/releases/tag/v1.0.0
