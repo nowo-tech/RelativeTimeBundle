@@ -16,3 +16,19 @@ relative_time:
     week: 'in %count% Woche|in %count% Wochen'
     month: 'in %count% Monat|in %count% Monaten'
     year: 'in %count% Jahr|in %count% Jahren'
+settings:
+  relative_time:
+    label: "Einstellungen für relative Zeit"
+    intro: "Wie Datumsangaben als relative Zeit angezeigt werden („vor 5 Minuten“). Ein leeres Feld verwendet die Bundle-Konfiguration."
+    just_now_threshold_seconds: "Schwelle für „gerade eben“ (Sekunden, 0–31536000)"
+    max_unit: "Größte Einheit"
+    default_locale: "Standardsprache (leer = Sprache der Anfrage)"
+    default_timezone: "Zeitzone für Datumsangaben ohne Zeitzone (leer = Serverzeitzone)"
+    unit:
+      year: "Jahr"
+      month: "Monat"
+      week: "Woche"
+      day: "Tag"
+      hour: "Stunde"
+      minute: "Minute"
+      second: "Sekunde"

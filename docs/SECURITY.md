@@ -19,6 +19,7 @@ This bundle formats dates as human-readable relative strings. It does not persis
 | DoS | Relative calculation uses integer arithmetic and fixed unit tables; no unbounded loops over user-controlled length. |
 | XSS | Twig filters are not marked HTML-safe; escape output in templates as usual (`{{ date\|relative_time }}` is auto-escaped). |
 | Secrets | No credentials in configuration. |
+| Runtime settings (1.4, REQ-RUNTIME-004) | Only `just_now_threshold_seconds`, `max_unit`, `default_locale` and `default_timezone` may come from the database (opt-in `runtime_settings.source: instance_settings`, or a host provider). None is a secret, a security control or an outbound endpoint. `RelativeTimeConfig` validates every value (threshold clamped to 0..31536000 s; unknown unit, locale or timezone replaced by the configured value or the default), so a stored value can change wording only. Env-only, never from the database: `translation_domain` and `runtime_settings.source`. A store error is logged with the exception class only and the configured values apply. |
 | i18n | Translation catalogues are static YAML shipped with the package; app overrides follow Symfony Translator precedence. |
 
 Report vulnerabilities privately as described in [`.github/SECURITY.md`](../.github/SECURITY.md).

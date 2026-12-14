@@ -16,3 +16,19 @@ relative_time:
     week: 'in %count% week|in %count% weeks'
     month: 'in %count% month|in %count% months'
     year: 'in %count% year|in %count% years'
+settings:
+  relative_time:
+    label: "Relative time settings"
+    intro: "How dates are shown as relative time (\"5 minutes ago\"). Leave a field empty to use the bundle configuration."
+    just_now_threshold_seconds: "\"Just now\" threshold (seconds, 0–31536000)"
+    max_unit: "Largest unit"
+    default_locale: "Default locale (empty = the request locale)"
+    default_timezone: "Timezone for dates without one (empty = the server timezone)"
+    unit:
+      year: "Year"
+      month: "Month"
+      week: "Week"
+      day: "Day"
+      hour: "Hour"
+      minute: "Minute"
+      second: "Second"

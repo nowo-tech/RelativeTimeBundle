@@ -16,3 +16,19 @@ relative_time:
     week: 'over %count% week|over %count% weken'
     month: 'over %count% maand|over %count% maanden'
     year: 'over %count% jaar|over %count% jaar'
+settings:
+  relative_time:
+    label: "Instellingen voor relatieve tijd"
+    intro: "Hoe datums als relatieve tijd worden getoond (\"5 minuten geleden\"). Laat een veld leeg om de bundelconfiguratie te gebruiken."
+    just_now_threshold_seconds: "Drempel voor \"zojuist\" (seconden, 0–31536000)"
+    max_unit: "Grootste eenheid"
+    default_locale: "Standaardtaal (leeg = de taal van het verzoek)"
+    default_timezone: "Tijdzone voor datums zonder tijdzone (leeg = die van de server)"
+    unit:
+      year: "Jaar"
+      month: "Maand"
+      week: "Week"
+      day: "Dag"
+      hour: "Uur"
+      minute: "Minuut"
+      second: "Seconde"

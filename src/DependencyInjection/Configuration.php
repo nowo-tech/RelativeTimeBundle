@@ -56,6 +56,17 @@ class Configuration implements ConfigurationInterface
                         ->thenInvalid('default_timezone must be a timezone accepted by DateTimeZone (identifier, offset such as +02:00, or abbreviation), got %s.')
                     ->end()
                 ->end()
+                ->arrayNode('runtime_settings')
+                    ->info('1.4 (REQ-RUNTIME-004): where the runtime settings (just_now_threshold_seconds, max_unit, default_locale, default_timezone) come from. Env-only: compile-time wiring.')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->enumNode('source')
+                            ->info('config = bundle configuration and env, the 1.3 behaviour; instance_settings = the "relative_time" section of nowo-tech/instance-settings-bundle over the bundle configuration. A host can also alias RelativeTimeConfigProviderInterface to its own provider.')
+                            ->values(['config', 'instance_settings'])
+                            ->defaultValue('config')
+                        ->end()
+                    ->end()
+                ->end()
             ->end();
 
         return $treeBuilder;
