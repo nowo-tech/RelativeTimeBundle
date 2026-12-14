@@ -3,6 +3,7 @@
 ## Table of contents
 
 - [Unreleased](#unreleased)
+  - [Runtime settings (REQ-RUNTIME-004, 1.4)](#runtime-settings-req-runtime-004-14)
 - [To 1.3.1](#to-131)
 - [To 1.3.0](#to-130)
 - [To 1.2.0](#to-120)
@@ -23,6 +24,26 @@
   - [Integrator checklist](#integrator-checklist)
 
 ## Unreleased
+
+### Runtime settings (REQ-RUNTIME-004, 1.4)
+
+Nothing is required: without any change `just_now_threshold_seconds`, `max_unit`, `default_locale` and
+`default_timezone` come from the configuration as in 1.3.
+
+To serve them from the database, install `nowo-tech/instance-settings-bundle` `^1.25` and set:
+
+```yaml
+nowo_relative_time:
+    runtime_settings:
+        source: instance_settings
+```
+
+The `relative_time` section then holds the four fields; a field left empty keeps the configured value. To use your own
+store, alias `Nowo\RelativeTimeBundle\Settings\RelativeTimeConfigProviderInterface` to your service. Two edge cases
+change: a configured `just_now_threshold_seconds` above 31536000 seconds (one year) is now clamped to that value, and a
+configured `default_locale` the translator would refuse (characters other than letters, digits, `@`, `_`, `.`, `-`) is
+now ignored (the request locale applies) instead of failing on every call. See
+[CONFIGURATION](CONFIGURATION.md#runtime-settings-req-runtime-004).
 
 ## To 1.3.1
 

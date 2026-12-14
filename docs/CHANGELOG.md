@@ -26,6 +26,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Runtime settings through a provider port (REQ-RUNTIME-004): `Nowo\RelativeTimeBundle\Settings\RelativeTimeConfigProviderInterface::current(): RelativeTimeConfig`
+  serves `just_now_threshold_seconds`, `max_unit`, `default_locale` and `default_timezone`. The formatter asks it on
+  every `format()` call, so a value saved in the database applies to the next call without a cache clear or a worker
+  restart. `RelativeTimeConfig` clamps the threshold to 0..31536000 seconds and replaces an unknown unit, locale or
+  timezone with the default.
+- `ConfiguredRelativeTimeConfigProvider` (default: the bundle configuration, the 1.3 behaviour) and, with the new
+  env-only `runtime_settings.source: instance_settings`, `InstanceSettingsRelativeTimeConfigProvider` and the
+  `relative_time` Instance Settings section (7 languages). A host can alias the port to its own provider instead.
+- `RelativeTimeSettings::SETTINGS` / `settings()` / `runtimeKeys()`: the env-style settings with their type, default,
+  secret flag and env-only flag; docs/CONFIGURATION.md has the full table, every configuration key included.
+- `conflict` with `nowo-tech/instance-settings-bundle` < 1.25 and a `suggest` entry for it.
+- `RelativeTimeFormatter` takes an optional trailing `?RelativeTimeConfigProviderInterface $settings` constructor
+  argument; without it the constructor values apply as before (no BC break).
+
 ## [1.3.1] - 2026-12-13
 
 ### Changed

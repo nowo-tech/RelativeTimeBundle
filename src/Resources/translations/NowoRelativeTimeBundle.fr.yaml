@@ -16,3 +16,19 @@ relative_time:
     week: 'dans %count% semaine|dans %count% semaines'
     month: 'dans %count% mois|dans %count% mois'
     year: 'dans %count% an|dans %count% ans'
+settings:
+  relative_time:
+    label: "Réglages du temps relatif"
+    intro: "Comment les dates sont affichées en temps relatif (« il y a 5 minutes »). Laissez un champ vide pour utiliser la configuration du bundle."
+    just_now_threshold_seconds: "Seuil de « à l'instant » (secondes, 0–31536000)"
+    max_unit: "Unité la plus grande"
+    default_locale: "Langue par défaut (vide = la langue de la requête)"
+    default_timezone: "Fuseau horaire des dates qui n'en ont pas (vide = celui du serveur)"
+    unit:
+      year: "Année"
+      month: "Mois"
+      week: "Semaine"
+      day: "Jour"
+      hour: "Heure"
+      minute: "Minute"
+      second: "Seconde"

@@ -14,6 +14,8 @@ services:
       $defaultLocale: '%nowo_relative_time.default_locale%'
       $defaultTimezone: '%nowo_relative_time.default_timezone%'
       $clock: '@?Psr\Clock\ClockInterface'
+      # 1.4 (REQ-RUNTIME-004): asked on every format() call; the extension aliases it (config or instance_settings).
+      $settings: '@Nowo\RelativeTimeBundle\Settings\RelativeTimeConfigProviderInterface'
 
   Nowo\RelativeTimeBundle\Contract\RelativeTimeFormatterInterface: '@Nowo\RelativeTimeBundle\Service\RelativeTimeFormatter'
 
