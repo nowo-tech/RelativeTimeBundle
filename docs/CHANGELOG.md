@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+- [[1.4.0] - 2026-12-14](#140---2026-12-14)
 - [[1.3.1] - 2026-12-13](#131---2026-12-13)
 - [[1.3.0] - 2026-11-13](#130---2026-11-13)
 - [[1.2.0] - 2026-10-22](#120---2026-10-22)
@@ -26,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-14
+
 ### Added
 
 - Runtime settings through a provider port (REQ-RUNTIME-004): `Nowo\RelativeTimeBundle\Settings\RelativeTimeConfigProviderInterface::current(): RelativeTimeConfig`
@@ -41,6 +44,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `conflict` with `nowo-tech/instance-settings-bundle` < 1.25 and a `suggest` entry for it.
 - `RelativeTimeFormatter` takes an optional trailing `?RelativeTimeConfigProviderInterface $settings` constructor
   argument; without it the constructor values apply as before (no BC break).
+
+[1.4.0]: https://github.com/nowo-tech/RelativeTimeBundle/releases/tag/v1.4.0
 
 ## [1.3.1] - 2026-12-13
 
@@ -239,5 +244,5 @@ PSR-20 clock for the default reference time, CI PHPStan and coverage gates, rele
 - **Configuration** (`nowo_relative_time`): `just_now_threshold_seconds`, `max_unit`, `translation_domain`, `default_locale`, `default_timezone`.
 - Symfony Flex recipe, demos for Symfony 7.4 and 8.1 (FrankenPHP), Spec Kit baseline, and Nowo maintainer tooling (CI, `make release-check`, `validate-translations`).
 
-[Unreleased]: https://github.com/nowo-tech/RelativeTimeBundle/compare/v1.3.1...HEAD
+[Unreleased]: https://github.com/nowo-tech/RelativeTimeBundle/compare/v1.4.0...HEAD
 [1.0.0]: https://github.com/nowo-tech/RelativeTimeBundle/releases/tag/v1.0.0

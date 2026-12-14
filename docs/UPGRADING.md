@@ -3,6 +3,7 @@
 ## Table of contents
 
 - [Unreleased](#unreleased)
+- [To 1.4.0](#to-140)
   - [Runtime settings (REQ-RUNTIME-004, 1.4)](#runtime-settings-req-runtime-004-14)
 - [To 1.3.1](#to-131)
 - [To 1.3.0](#to-130)
@@ -24,6 +25,14 @@
   - [Integrator checklist](#integrator-checklist)
 
 ## Unreleased
+
+## To 1.4.0
+
+From **1.3.1**:
+
+```bash
+composer update nowo-tech/relative-time-bundle
+```
 
 ### Runtime settings (REQ-RUNTIME-004, 1.4)
 
