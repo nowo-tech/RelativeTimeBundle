@@ -29,6 +29,7 @@ Format a date/time as a localized relative string (past and future) for Symfony 
 - Config: threshold, max unit, domain, default locale/timezone
 - Locales: en, es, it, fr, pt, de, nl
 - FrankenPHP worker / `reset_kernel: false` request safety for bundle-owned services
+- Runtime settings through a provider port (REQ-RUNTIME-004), see [`docs/CONFIGURATION.md`](../../docs/CONFIGURATION.md#runtime-settings-req-runtime-004)
 
 ### Explicit non-goals
 
@@ -50,6 +51,10 @@ Format a date/time as a localized relative string (past and future) for Symfony 
 - **FR-TWIG-001**: Filters/functions `relative_time` and `ago` MUST delegate to the formatter.
 - **FR-I18N-001**: Ship catalogues for en/es/it/fr/pt/de/nl with key parity (REQ-I18N-002).
 - **FR-WORKER-001**: **FrankenPHP worker / `reset_kernel: false`:** `RelativeTimeFormatter` and `RelativeTimeTwigExtension` MUST keep only `readonly` constructor config (no mutable request state, no result/"now"/locale cache). Locale and reference `now` MUST be resolved per call. No `ResetInterface` is required. Documented in [`docs/FRANKENPHP-WORKER-AUDIT.md`](../../docs/FRANKENPHP-WORKER-AUDIT.md).
+- **FR-RUNTIME-001**: `RelativeTimeConfigProviderInterface::current()` MUST return a validated `RelativeTimeConfig`; `RelativeTimeFormatter` MUST read it per call (no cached config; the Twig extension delegates to the formatter).
+- **FR-RUNTIME-002**: `RelativeTimeSettings` MUST define the runtime keys (`just_now_threshold_seconds`, `max_unit`, `default_locale`, `default_timezone`) with type and default; `RelativeTimeConfig` MUST validate and clamp values.
+- **FR-RUNTIME-003**: `runtime_settings.source: config` (default) MUST use `ConfiguredRelativeTimeConfigProvider`; `instance_settings` MUST use `InstanceSettingsRelativeTimeConfigProvider`, falling back to the bundle configuration (logging only the exception class) when the store cannot be read.
+- **FR-RUNTIME-004**: `RelativeTimeRuntimeSettingsSection` MUST expose the runtime settings to the instance-settings admin with the bundle translation domain.
 
 ## Validation
 
