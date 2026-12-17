@@ -2,7 +2,7 @@
 
 **Baseline spec**: [`spec.md`](spec.md)  
 **Package**: `nowo-tech/relative-time-bundle`  
-**Last audited**: 2026-11-16
+**Last audited**: 2026-12-17
 
 This file proves that **every production source artifact** under `src/` is referenced by the baseline specification. PHPUnit under `tests/` is out of scope unless promoted in the spec.
 
@@ -16,6 +16,12 @@ This file proves that **every production source artifact** under `src/` is refer
 | `Contract/RelativeTimeFormatterInterface.php` | Formatter port (REQ-ARCH-001); type-hint target for hosts | FR-FMT-001 |
 | `Service/RelativeTimeFormatter.php` | Relative formatting engine; worker-safe (`readonly`) | FR-FMT-001, FR-FMT-002, FR-FMT-003, FR-WORKER-001 |
 | `Twig/RelativeTimeTwigExtension.php` | Twig API; worker-safe (`readonly`) | FR-TWIG-001, FR-WORKER-001 |
+| `Settings/RelativeTimeConfigProviderInterface.php` | Runtime settings port (`current(): RelativeTimeConfig`) | FR-RUNTIME-001 |
+| `Settings/RelativeTimeConfig.php` | Validated per-call config value object (threshold, max unit, locale, timezone) | FR-RUNTIME-001, FR-RUNTIME-002 |
+| `Settings/RelativeTimeSettings.php` | Setting keys, types, defaults, runtime key list, source constants | FR-RUNTIME-002 |
+| `Settings/ConfiguredRelativeTimeConfigProvider.php` | Default provider reading the bundle configuration | FR-RUNTIME-003 |
+| `Settings/InstanceSettingsRelativeTimeConfigProvider.php` | Optional provider reading instance settings, falls back to config | FR-RUNTIME-003 |
+| `Settings/RelativeTimeRuntimeSettingsSection.php` | Admin settings section (fields, labels, translation domain) | FR-RUNTIME-004 |
 
 ## Symfony config (`src/Resources/config/`)
 
@@ -39,7 +45,7 @@ This file proves that **every production source artifact** under `src/` is refer
 
 | Category | Files | Mapped |
 | --- | ---: | ---: |
-| PHP classes | 6 | 6 |
+| PHP classes | 12 | 12 |
 | YAML config | 1 | 1 |
 | Translation catalogues | 7 | 7 |
-| **Total `src/` artifacts** | **14** | **14** |
+| **Total `src/` artifacts** | **20** | **20** |
