@@ -2,7 +2,7 @@
 
 **Baseline spec**: [`spec.md`](spec.md)  
 **Package**: `nowo-tech/relative-time-bundle`  
-**Last audited**: 2026-12-17
+**Last audited**: 2026-12-30 (1.4.0; `git ls-files src` → 20)
 
 This file proves that **every production source artifact** under `src/` is referenced by the baseline specification. PHPUnit under `tests/` is out of scope unless promoted in the spec.
 
@@ -33,13 +33,13 @@ This file proves that **every production source artifact** under `src/` is refer
 
 | Source file | Spec section | Requirement IDs |
 | --- | --- | --- |
-| `NowoRelativeTimeBundle.en.yaml` | Reference catalogue | FR-I18N-001 |
-| `NowoRelativeTimeBundle.es.yaml` | Locale parity | FR-I18N-001 |
-| `NowoRelativeTimeBundle.it.yaml` | Locale parity | FR-I18N-001 |
-| `NowoRelativeTimeBundle.fr.yaml` | Locale parity | FR-I18N-001 |
-| `NowoRelativeTimeBundle.pt.yaml` | Locale parity | FR-I18N-001 |
-| `NowoRelativeTimeBundle.de.yaml` | Locale parity | FR-I18N-001 |
-| `NowoRelativeTimeBundle.nl.yaml` | Locale parity | FR-I18N-001 |
+| `Resources/translations/NowoRelativeTimeBundle.en.yaml` | Reference catalogue | FR-I18N-001 |
+| `Resources/translations/NowoRelativeTimeBundle.es.yaml` | Locale parity | FR-I18N-001 |
+| `Resources/translations/NowoRelativeTimeBundle.it.yaml` | Locale parity | FR-I18N-001 |
+| `Resources/translations/NowoRelativeTimeBundle.fr.yaml` | Locale parity | FR-I18N-001 |
+| `Resources/translations/NowoRelativeTimeBundle.pt.yaml` | Locale parity | FR-I18N-001 |
+| `Resources/translations/NowoRelativeTimeBundle.de.yaml` | Locale parity | FR-I18N-001 |
+| `Resources/translations/NowoRelativeTimeBundle.nl.yaml` | Locale parity | FR-I18N-001 |
 
 ## Coverage summary
 
