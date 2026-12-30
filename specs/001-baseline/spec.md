@@ -56,6 +56,13 @@ Format a date/time as a localized relative string (past and future) for Symfony 
 - **FR-RUNTIME-003**: `runtime_settings.source: config` (default) MUST use `ConfiguredRelativeTimeConfigProvider`; `instance_settings` MUST use `InstanceSettingsRelativeTimeConfigProvider`, falling back to the bundle configuration (logging only the exception class) when the store cannot be read.
 - **FR-RUNTIME-004**: `RelativeTimeRuntimeSettingsSection` MUST expose the runtime settings to the instance-settings admin with the bundle translation domain.
 
+## Success criteria
+
+- **SC-001**: Every file of `git ls-files src` is mapped in [`code-inventory.md`](code-inventory.md): 20/20 files (12 PHP classes, 1 service file, 7 translation catalogues).
+- **SC-002**: 100% PHP line coverage, enforced by the CI coverage job (PHP 8.2, Symfony 7.4).
+- **SC-003**: PHPStan (level 8), PHP-CS-Fixer and Igor report no errors.
+- **SC-004**: The seven translation catalogues keep the same keys (`make validate-translations`).
+
 ## Validation
 
 ```bash
