@@ -2,7 +2,8 @@
 
 **Package:** `nowo-tech/relative-time-bundle`  
 **Status:** Implemented (v1.0.6)  
-**Last updated:** 2026-09-25
+**Last updated:** 2026-09-25  
+**Integrator specification:** [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](../../docs/SPEC-DRIVEN-DEVELOPMENT.md) (integrator docs: [installation](../../docs/INSTALLATION.md), [configuration](../../docs/CONFIGURATION.md), [usage](../../docs/USAGE.md))
 
 ## Product summary
 
@@ -10,13 +11,13 @@ Format a date/time as a localized relative string (past and future) for Symfony 
 
 ## User stories
 
-| ID | Story | Acceptance |
-| -- | ---- | ---------- |
-| US-01 | As a developer, I can format a `DateTime` in PHP as “5 minutes ago” | `RelativeTimeFormatter::format()` returns localized string |
-| US-02 | As a Twig author, I can use `|relative_time` / `|ago` | Filters and functions registered |
-| US-03 | As an integrator, I can override strings per locale | App `translations/NowoRelativeTimeBundle.<locale>.yaml` wins |
-| US-04 | As a maintainer, catalogues stay in key parity | `make validate-translations` exits 0 |
-| US-05 | As an operator on FrankenPHP worker with sticky Kernel, formatting stays request-safe | Shared formatter holds no per-request state; consecutive calls with different locales/`now` do not leak (see FR-WORKER-001) |
+| ID | Priority | Story | Acceptance |
+| -- | -------- | ---- | ---------- |
+| US-01 | P1 | As a developer, I can format a `DateTime` in PHP as “5 minutes ago” | `RelativeTimeFormatter::format()` returns localized string |
+| US-02 | P1 | As a Twig author, I can use `|relative_time` / `|ago` | Filters and functions registered |
+| US-03 | P2 | As an integrator, I can override strings per locale | App `translations/NowoRelativeTimeBundle.<locale>.yaml` wins |
+| US-04 | P3 | As a maintainer, catalogues stay in key parity | `make validate-translations` exits 0 |
+| US-05 | P2 | As an operator on FrankenPHP worker with sticky Kernel, formatting stays request-safe | Shared formatter holds no per-request state; consecutive calls with different locales/`now` do not leak (see FR-WORKER-001) |
 
 ## Scope
 
@@ -55,6 +56,16 @@ Format a date/time as a localized relative string (past and future) for Symfony 
 - **FR-RUNTIME-002**: `RelativeTimeSettings` MUST define the runtime keys (`just_now_threshold_seconds`, `max_unit`, `default_locale`, `default_timezone`) with type and default; `RelativeTimeConfig` MUST validate and clamp values.
 - **FR-RUNTIME-003**: `runtime_settings.source: config` (default) MUST use `ConfiguredRelativeTimeConfigProvider`; `instance_settings` MUST use `InstanceSettingsRelativeTimeConfigProvider`, falling back to the bundle configuration (logging only the exception class) when the store cannot be read.
 - **FR-RUNTIME-004**: `RelativeTimeRuntimeSettingsSection` MUST expose the runtime settings to the instance-settings admin with the bundle translation domain.
+
+## Key entities
+
+- **`RelativeTimeConfig`**: the validated settings of one call (threshold, largest unit, default locale and timezone).
+- **Message catalogue**: the `relative_time.just_now`, `relative_time.ago.*` and `relative_time.in.*` keys of each locale.
+
+## Assumptions
+
+- The Symfony translator is available in the host application.
+- The host application passes, or configures, the locale and timezone that the reader expects.
 
 ## Success criteria
 
