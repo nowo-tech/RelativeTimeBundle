@@ -23,7 +23,7 @@ This document describes **what Relative Time Bundle guarantees**, how behavior i
 
 1. **GitHub Spec Kit baseline** — [`specs/001-baseline/`](../specs/001-baseline/) and operator manual [`SPEC-KIT.md`](SPEC-KIT.md).
 2. **Integrator contract (product behavior)** — Packagist API: `RelativeTimeFormatter`, Twig `relative_time` / `ago`, config `nowo_relative_time`, domain `NowoRelativeTimeBundle`.
-3. **Repo `REQ-*` traceability** — Makefile, demos, docs, and CI aligned with the Nowo bundles checklist ([`BUNDLES_FULL_SPECS_DETAILS.md`](../../BUNDLES_FULL_SPECS_DETAILS.md) in the workspace).
+3. **Repo `REQ-*` traceability** — Makefile, demos, docs, and CI aligned with the Nowo bundles checklist (`BUNDLES_FULL_SPECS_DETAILS.md` in the workspace).
 
 Mechanical proof is **PHPUnit** + **PHPStan** (no separate executable spec language).
 
